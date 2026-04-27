@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV Generator</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lato:wght@300;400;700&family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf for downloading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+    <!-- Top Left Menu Button -->
+    <button id="menu-toggle" class="menu-toggle-btn"><i class="fas fa-bars"></i></button>
+    
+    <!-- Main Menu (Hidden by default) -->
+    <div id="main-menu" class="main-menu hidden">
+        <button id="close-menu" class="close-menu-btn"><i class="fas fa-times"></i></button>
+        <h2>CV Maker</h2>
+        <ul>
+            <li id="menu-new"><i class="fas fa-file-alt"></i> New Project</li>
+            <li id="menu-open"><i class="fas fa-folder-open"></i> Open Project</li>
+            <li id="menu-save"><i class="fas fa-save"></i> Save Project</li>
+            <li id="menu-download"><i class="fas fa-download"></i> Download PDF</li>
+            <input type="file" id="file-input" accept=".json" style="display: none;">
+        </ul>
+    </div>
+
+    <div class="app-container">
+        <!-- Left Panel: Form Inputs -->
+        <div class="editor-panel">
+            <div class="editor-header">
+                <h1>Edit Your CV</h1>
+                <button id="settings-toggle" class="btn-icon" title="Settings"><i class="fas fa-cog"></i></button>
+            </div>
+
+            <!-- Settings Panel (Hidden by default) -->
+            <div id="settings-panel" class="settings-panel hidden">
+                <h3>Settings</h3>
+                <div class="form-group">
+                    <label>Font Size</label>
+                    <input type="range" id="setting-font-size" min="12" max="20" value="14">
+                    <span id="font-size-val">14px</span>
+                </div>
+                <div class="form-group">
+                    <label>Font Type</label>
+                    <select id="setting-font-type">
+                        <option value="'Inter', sans-serif">Inter</option>
+                        <option value="'Roboto', sans-serif">Roboto</option>
+                        <option value="'Open Sans', sans-serif">Open Sans</option>
+                        <option value="'Montserrat', sans-serif">Montserrat</option>
+                        <option value="'Lato', sans-serif">Lato</option>
+                        <option value="'Source Sans Pro', sans-serif">Source Sans Pro</option>
+                        <option value="'Merriweather', serif">Merriweather</option>
+                        <option value="'Playfair Display', serif">Playfair Display</option>
+                    </select>
+                </div>
+                <h3>Templates</h3>
+                <div class="template-selector" id="template-selector">
+                    <!-- Templates will be populated by JS -->
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <button class="btn-add" id="btn-custom-theme" style="width: 100%;"><i class="fas fa-paint-brush"></i> Build Custom Theme</button>
+                </div>
+
+                <!-- Custom Theme Builder Panel -->
+                <div id="custom-theme-panel" class="hidden" style="margin-top: 15px; border-top: 1px solid var(--border); padding-top: 15px;">
+                    <h3 style="margin-bottom: 10px; color: var(--primary);">Custom Builder</h3>
+                    <div class="form-group">
+                        <label>Base Layout Engine</label>
+                        <select id="custom-layout">
+                            <option value="classic">Classic (Top to bottom)</option>
+                            <option value="modern">Modern (Left sidebar)</option>
+                            <option value="elegant">Elegant (Right sidebar)</option>
+                            <option value="minimalist">Minimalist (Split)</option>
+                            <option value="creative">Creative (Top banner)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Primary Accents</label>
+                            <input type="color" id="custom-color-primary" value="#4361ee" style="width:100%; height:35px; border:none; padding:0; cursor:pointer;">
+                        </div>
+                        <div class="form-group half">
+                            <label>Main Text</label>
+                            <input type="color" id="custom-color-text" value="#333333" style="width:100%; height:35px; border:none; padding:0; cursor:pointer;">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>CV Background</label>
+                            <input type="color" id="custom-color-bg" value="#ffffff" style="width:100%; height:35px; border:none; padding:0; cursor:pointer;">
+                        </div>
+                        <div class="form-group half">
+                            <label>Sidebar/Banner</label>
+                            <input type="color" id="custom-color-side" value="#edf2ff" style="width:100%; height:35px; border:none; padding:0; cursor:pointer;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Advanced: Custom CSS Injection</label>
+                        <textarea id="custom-css-input" rows="8" placeholder=".cv-document { ... }" style="font-family: monospace; font-size: 12px;"></textarea>
+                        <small style="font-size:11px; color:#666;">Overrides default theme variables and styles.</small>
+                    </div>
+                    <button class="btn-add" id="btn-apply-custom" style="background:var(--primary); color:white; border-color:var(--primary);">Apply Custom Theme</button>
+                </div>
+            </div>
+
+            <div class="form-sections">
+                <!-- Personal Info -->
+                <div class="form-section open">
+                    <div class="section-header">
+                        <h2><i class="fas fa-user"></i> Personal Info</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="pi-name" placeholder="MUHAMMAD Shahzaib" class="live-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Title</label>
+                            <input type="text" id="pi-title" placeholder="Computer scientist" class="live-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Summary / Objective</label>
+                            <textarea id="pi-summary" rows="4" placeholder="Brief summary about yourself..." class="live-input"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Email</label>
+                                <input type="email" id="pi-email" placeholder="mshahzaib6699@gmail.com" class="live-input">
+                            </div>
+                            <div class="form-group half">
+                                <label>Phone</label>
+                                <input type="text" id="pi-phone" placeholder="+1 234 567 890" class="live-input">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="pi-address" placeholder="City, Country" class="live-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-link"></i> Links</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div id="links-container" class="dynamic-container">
+                            <!-- Link items go here -->
+                        </div>
+                        <button class="btn-add" id="add-link"><i class="fas fa-plus"></i> Add Link</button>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-briefcase"></i> Experience</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div id="experience-container" class="dynamic-container">
+                            <!-- Experience items go here -->
+                        </div>
+                        <button class="btn-add" id="add-experience"><i class="fas fa-plus"></i> Add Experience</button>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div id="education-container" class="dynamic-container">
+                            <!-- Education items go here -->
+                        </div>
+                        <button class="btn-add" id="add-education"><i class="fas fa-plus"></i> Add Education</button>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tools"></i> Skills</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div id="skills-container" class="dynamic-container">
+                            <!-- Skills items go here -->
+                        </div>
+                        <button class="btn-add" id="add-skill"><i class="fas fa-plus"></i> Add Skill</button>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div id="projects-container" class="dynamic-container">
+                            <!-- Project items go here -->
+                        </div>
+                        <button class="btn-add" id="add-project"><i class="fas fa-plus"></i> Add Project</button>
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-language"></i> Languages</h2>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="section-content">
+                        <div id="languages-container" class="dynamic-container">
+                            <!-- Language items go here -->
+                        </div>
+                        <button class="btn-add" id="add-language"><i class="fas fa-plus"></i> Add Language</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resizer Handle -->
+        <div class="resizer" id="dragMe"></div>
+
+        <!-- Right Panel: Preview -->
+        <div class="preview-panel">
+            <div class="preview-wrapper">
+                <div id="cv-preview" class="cv-document template-modern color-blue font-inter">
+                    <!-- CV Content will be rendered here by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template fragments for JS -->
+    <template id="link-template">
+        <div class="dynamic-item">
+            <button class="btn-delete" title="Remove"><i class="fas fa-trash"></i></button>
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Platform/Title</label>
+                    <input type="text" class="link-title live-input" placeholder="LinkedIn, GitHub, Portfolio...">
+                </div>
+                <div class="form-group half">
+                    <label>URL</label>
+                    <input type="text" class="link-url live-input" placeholder="https://...">
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="experience-template">
+        <div class="dynamic-item">
+            <button class="btn-delete" title="Remove"><i class="fas fa-trash"></i></button>
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Job Title</label>
+                    <input type="text" class="exp-title live-input" placeholder="Software Engineer">
+                </div>
+                <div class="form-group half">
+                    <label>Company Name</label>
+                    <input type="text" class="exp-company live-input" placeholder="Tech Corp">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Start Date</label>
+                    <input type="text" class="exp-start live-input" placeholder="Jan 2020">
+                </div>
+                <div class="form-group half">
+                    <label>End Date</label>
+                    <div class="checkbox-group">
+                        <input type="text" class="exp-end live-input" placeholder="Present">
+                        <label class="cb-label"><input type="checkbox" class="exp-current"> Current</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Achievements / Responsibilities</label>
+                <textarea class="exp-desc live-input" rows="3" placeholder="Describe what you did..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Reason for leaving (Optional)</label>
+                <input type="text" class="exp-leaving live-input" placeholder="Looking for new challenges...">
+            </div>
+        </div>
+    </template>
+
+    <template id="education-template">
+        <div class="dynamic-item">
+            <button class="btn-delete" title="Remove"><i class="fas fa-trash"></i></button>
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Degree / Certificate</label>
+                    <input type="text" class="edu-degree live-input" placeholder="BS Computer Science">
+                </div>
+                <div class="form-group half">
+                    <label>Institution</label>
+                    <input type="text" class="edu-school live-input" placeholder="University Name">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Start Year</label>
+                    <input type="text" class="edu-start live-input" placeholder="2017">
+                </div>
+                <div class="form-group half">
+                    <label>End Year</label>
+                    <input type="text" class="edu-end live-input" placeholder="2021">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Achievements (Optional)</label>
+                <textarea class="edu-desc live-input" rows="2" placeholder="GPA: 3.88, Honors..."></textarea>
+            </div>
+        </div>
+    </template>
+
+    <template id="skill-template">
+        <div class="dynamic-item skill-item">
+            <button class="btn-delete" title="Remove"><i class="fas fa-trash"></i></button>
+            <div class="form-row align-end">
+                <div class="form-group" style="flex: 1;">
+                    <label>Skill Name</label>
+                    <input type="text" class="skill-name live-input" placeholder="Java,C#, Project Management...">
+                </div>
+                <div class="form-group" style="width: 100px;">
+                    <label>Level</label>
+                    <select class="skill-level live-input">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Expert" selected>Expert</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="project-template">
+        <div class="dynamic-item">
+            <button class="btn-delete" title="Remove"><i class="fas fa-trash"></i></button>
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Project Name</label>
+                    <input type="text" class="proj-name live-input" placeholder="Hospital management system">
+                </div>
+                <div class="form-group half">
+                    <label>Link (Optional)</label>
+                    <input type="text" class="proj-link live-input" placeholder="https://github.com/...">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="proj-desc live-input" rows="2" placeholder="Describe the project and technologies used..."></textarea>
+            </div>
+        </div>
+    </template>
+
+    <template id="language-template">
+        <div class="dynamic-item language-item">
+            <button class="btn-delete" title="Remove"><i class="fas fa-trash"></i></button>
+            <div class="form-row align-end">
+                <div class="form-group" style="flex: 1;">
+                    <label>Language</label>
+                    <input type="text" class="lang-name live-input" placeholder="English, Urdu...">
+                </div>
+                <div class="form-group" style="width: 150px;">
+                    <label>Proficiency</label>
+                    <select class="lang-level live-input">
+                        <option value="Native">Native</option>
+                        <option value="Fluent">Fluent</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Basic">Basic</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/data.js"></script>
+    <script src="js/templates.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

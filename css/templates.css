@@ -1,0 +1,212 @@
+/* CV Templates Base Styles */
+.cv-document {
+    color: var(--cv-text, #333);
+    line-height: 1.5;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cv-document p {
+    margin-bottom: 0.5em;
+}
+
+.cv-document h1, .cv-document h2, .cv-document h3 {
+    margin: 0 0 0.5em 0;
+    line-height: 1.2;
+}
+
+/* Sections Structure */
+.cv-header-sec { padding: 40px; }
+.cv-body-sec { display: flex; flex: 1; }
+.cv-main-sec { flex: 2; padding: 40px; }
+.cv-side-sec { flex: 1; padding: 40px; background-color: var(--cv-side-bg, transparent); }
+
+/* Typography Basics */
+.cv-name { font-size: 2.5em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cv-primary, #333); }
+.cv-title { font-size: 1.2em; font-weight: 400; color: var(--cv-secondary, #666); margin-bottom: 15px; }
+.cv-contact { font-size: 0.9em; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+.cv-contact span { display: flex; align-items: center; gap: 5px; }
+
+.cv-section-title {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: var(--cv-primary, #333);
+    border-bottom: 2px solid var(--cv-primary, #333);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Items */
+.cv-item { margin-bottom: 20px; }
+.cv-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.cv-item-title { font-weight: 600; font-size: 1.1em; color: var(--cv-text, #333); }
+.cv-item-subtitle { font-weight: 500; font-style: italic; color: var(--cv-secondary, #555); }
+.cv-item-date { font-size: 0.9em; color: var(--cv-primary, #666); font-weight: 500;}
+.cv-item-desc { font-size: 0.95em; color: var(--cv-text-light, #444); white-space: pre-line; }
+
+.cv-skill-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95em;}
+.cv-skill-name { font-weight: 500; }
+.cv-skill-level { color: var(--cv-secondary, #666); }
+
+.cv-link-item { margin-bottom: 8px; font-size: 0.95em; }
+.cv-link-item a { color: var(--cv-primary, #333); text-decoration: none; }
+
+
+/* =========================================
+   COLOR SCHEMES
+   ========================================= */
+.color-blue {
+    --cv-primary: #4b85bb;
+    --cv-secondary: #5c7cfa;
+    --cv-text: #343a40;
+    --cv-text-light: #495057;
+    --cv-side-bg: #edf2ff;
+    --cv-header-bg: #2b59c3;
+    --cv-header-text: #ffffff;
+}
+
+.color-dark {
+    --cv-primary: #212529;
+    --cv-secondary: #f59f00; /* Gold */
+    --cv-text: #343a40;
+    --cv-text-light: #495057;
+    --cv-side-bg: #f8f9fa;
+    --cv-header-bg: #212529;
+    --cv-header-text: #ffffff;
+}
+
+.color-emerald {
+    --cv-primary: #0ca678;
+    --cv-secondary: #20c997;
+    --cv-text: #212529;
+    --cv-text-light: #343a40;
+    --cv-side-bg: #e6fcf5;
+    --cv-header-bg: #0ca678;
+    --cv-header-text: #ffffff;
+}
+
+.color-rose {
+    --cv-primary: #d6336c;
+    --cv-secondary: #f06595;
+    --cv-text: #343a40;
+    --cv-text-light: #495057;
+    --cv-side-bg: #fff0f6;
+    --cv-header-bg: #d6336c;
+    --cv-header-text: #ffffff;
+}
+
+/* =========================================
+   LAYOUTS
+   ========================================= */
+
+/* 1. Classic */
+.template-classic {
+    /* Everything defaults to flex-col, main takes full width */
+}
+.template-classic .cv-body-sec {
+    flex-direction: column;
+}
+.template-classic .cv-side-sec {
+    background: transparent;
+    padding-top: 0;
+}
+.template-classic .cv-header-sec {
+    border-bottom: 1px solid #ccc;
+}
+
+/* 2. Modern */
+.template-modern {
+    flex-direction: row;
+}
+.template-modern .cv-header-sec {
+    display: none; /* In modern, header info is in side or main */
+}
+.template-modern .cv-side-sec {
+    flex: 0 0 250px;
+    background: var(--cv-primary);
+    color: white;
+}
+.template-modern .cv-side-sec .cv-name, 
+.template-modern .cv-side-sec .cv-title,
+.template-modern .cv-side-sec .cv-contact,
+.template-modern .cv-side-sec .cv-section-title,
+.template-modern .cv-side-sec .cv-skill-level,
+.template-modern .cv-side-sec .cv-item-title,
+.template-modern .cv-side-sec .cv-link-item a {
+    color: white;
+    border-color: rgba(255,255,255,0.4);
+}
+.template-modern .cv-side-sec .cv-secondary {
+    color: rgba(255,255,255,0.8);
+}
+.template-modern .cv-main-sec {
+    flex: 1;
+}
+/* Move header content manually via JS or hide it and duplicate */
+
+/* 3. Elegant */
+.template-elegant {
+    flex-direction: row-reverse;
+}
+.template-elegant .cv-header-sec { display: none; }
+.template-elegant .cv-side-sec {
+    flex: 0 0 280px;
+    border-left: 2px solid var(--cv-primary);
+}
+.template-elegant .cv-main-sec {
+    flex: 1;
+}
+
+/* 4. Minimalist */
+.template-minimalist {
+    /* Header at top, then split */
+}
+.template-minimalist .cv-header-sec {
+    text-align: center;
+    padding: 50px 40px 20px;
+}
+.template-minimalist .cv-contact {
+    justify-content: center;
+}
+.template-minimalist .cv-section-title {
+    border-bottom: none;
+    border-top: 2px solid var(--cv-primary);
+    padding-top: 5px;
+}
+
+/* 5. Creative */
+.template-creative {
+    /* Big colored header */
+}
+.template-creative .cv-header-sec {
+    background: var(--cv-header-bg);
+    color: var(--cv-header-text);
+}
+.template-creative .cv-name,
+.template-creative .cv-title,
+.template-creative .cv-contact {
+    color: var(--cv-header-text);
+}
+.template-creative .cv-side-sec {
+    background: transparent;
+    border-right: 1px dashed #ccc;
+}
+
+
+/* Layout specific adjustments for Header contents injected by JS */
+.cv-header-in-side {
+    margin-bottom: 40px;
+}
+.cv-header-in-side .cv-name {
+    font-size: 2em;
+}
+.cv-header-in-side .cv-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 15px;
+}
